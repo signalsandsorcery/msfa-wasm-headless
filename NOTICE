@@ -1,0 +1,36 @@
+Music Synthesizer for Android (MSFA) — Headless WebAssembly Port
+================================================================
+
+Licensed under the Apache License, Version 2.0 (see COPYING).
+
+Original Work
+-------------
+music-synthesizer-for-android (https://github.com/google/music-synthesizer-for-android)
+Copyright 2012-2016 Google Inc.
+Original FM synthesis engine authored by Raph Levien and contributors.
+
+Headless WebAssembly Adaptation
+-------------------------------
+msfa-wasm-headless (https://github.com/signalsandsorcery/msfa-wasm-headless)
+Copyright 2026 Signals & Sorcery contributors.
+
+Modifications and additions by Signals & Sorcery contributors:
+- Added CMake/Emscripten build configuration compiling only the pure C++
+  MSFA FM synthesis core (`app/src/main/jni/*.cc`) without Android JNI or Java.
+- Added `wasm/msfa_wasm_abi.cpp` implementing a 16-voice polyphonic voice
+  allocator around `Dx7Note`, `Controllers`, and `Lfo` exposed behind the
+  `WEB_INSTRUMENT_ABI_V1` (`0x46574901`) C ABI, supporting 155-byte unpacked
+  voice data, 128-byte packed VMEM voice data, and 4,104-byte 32-voice SysEx
+  (`.syx`) cartridges.
+- Added `wasm/msfa_headless.worklet.mjs` registering `"msfa-dx7-wasm"` in
+  `globalThis.webInstruments` for AudioWorklet hosts.
+- Added `scripts/build_preset_manifest.py` generating 48 clean-room original
+  algorithmic FM presets across algorithms 1..32 and emitting Schema-v1
+  `preset-manifest.json`.
+- Added `scripts/build-wasm.sh`, `scripts/package-web-release.sh`, and
+  `scripts/smoke-test-wasm.mjs`.
+
+Trademark & Non-Affiliation Disclaimer
+--------------------------------------
+DX7 is a trademark of Yamaha Corporation; independent FM synthesis engine
+not affiliated with or endorsed by Google or Yamaha.
